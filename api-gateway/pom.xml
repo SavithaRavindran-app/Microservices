@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
@@ -10,7 +11,7 @@
     <version>0.0.1-SNAPSHOT</version>
     <name>api-gateway</name>
 
-    <!-- ✅ Correct Spring Boot -->
+    <!-- ✅ Spring Boot -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -23,24 +24,7 @@
         <spring-cloud.version>2023.0.1</spring-cloud.version>
     </properties>
 
-    <dependencies>
-
-        <!-- ✅ API Gateway (WebFlux internally) -->
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-gateway</artifactId>
-        </dependency>
-
-        <!-- ✅ Test -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-    </dependencies>
-
-    <!-- ✅ Spring Cloud compatibility -->
+    <!-- ✅ IMPORTANT: Spring Cloud BOM -->
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -53,8 +37,32 @@
         </dependencies>
     </dependencyManagement>
 
+    <dependencies>
+
+        <!-- ✅ API Gateway (Reactive) -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-gateway</artifactId>
+        </dependency>
+
+        <!-- ✅ Eureka Client (THIS WAS MISSING) -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
+
+        <!-- ✅ Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
     <build>
         <plugins>
+            <!-- Spring Boot Plugin -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

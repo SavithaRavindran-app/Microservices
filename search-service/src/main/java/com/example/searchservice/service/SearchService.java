@@ -11,17 +11,16 @@ import java.util.stream.Collectors;
 @Service
 public class SearchService {
 
-    private final RestTemplate restTemplate = new RestTemplate();
+   private final LawClient lawClient;
+
+    public SearchService(LawClient lawClient) {
+        this.lawClient = lawClient;
+    }
 
     public List<Law> search(String keyword) {
 
-        // Call law-service
-        Law[] laws = restTemplate.getForObject(
-                "http://localhost:8081/laws",
-                Law[].class
-        );
-
-        List<Law> lawList = Arrays.asList(laws);
+        // Fetch from law-service using Feign
+        List<Law> lawList = lawClient.getAllLaws();
 
         // Filter results
         return lawList.stream()
